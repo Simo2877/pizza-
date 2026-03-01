@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar">
+    <link rel="stylesheet" href="style.css">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Simo Pizza</title>
+
+    </head>
+
+    <body dir="rtl">
+
+        <div class="container">
+
+            <header>
+
+                <div class="header-top">
+
+                    <div class="logo">🍕Welcome To Simo Restaurant🍕</div>
+
+                    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+                </div>
+
+                <nav id="nav">
+                    <a href="#">الرئيسية</a>
+                    <a href="#">المنيو</a>
+                    <a href="#">اطلب</a>
+                    <a href="#">اتصل</a>
+                </nav>
+
+            </header>
+
+
+            <section class="hero">
+
+                <h1>أفضل بيتزا في المدينة</h1>
+
+                <p>طازجة وسريعة</p>
+
+                <button onclick="orderNow()">اطلب الآن</button>
+
+            </section>
+
+
+            <section class="menu">
+
+                <h2>القائمة</h2>
+
+                <div class="cards">
+
+                    <div class="card">
+                        <img src="margreat.webp">
+                        <div class="card-body">
+                            <h3>مارجريتا</h3>
+                            <div class="price">20 دينار</div>
+                            <button onclick="addToCart('مارجريتا')">اطلب</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="chicken.webp">
+                        <div class="card-body">
+                            <h3>دجاج</h3>
+                            <div class="price">25 دينار</div>
+                            <button onclick="addToCart('دجاج')">اطلب</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="mead.webp">
+                        <div class="card-body">
+                            <h3>لحم</h3>
+                            <div class="price">30 دينار</div>
+                            <button onclick="addToCart('لحم')">اطلب</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="order">
+
+                <h2>اطلب الآن</h2>
+
+                <form onsubmit="sendOrder(event)">
+
+                    <input type="text" id="name" placeholder=":الاسم-----------------------------------------------------------------------------------" required >
+
+                    <input type="tel" id="phone" placeholder="----------------------------------------------------------------------:رقم الهاتف" required>
+
+                    <select id="pizza">
+                        <option>مارجريتا</option>
+                        <option>دجاج</option>
+                        <option>لحم</option>
+                    </select>
+
+                    <button type="submit">ارسال الطلب</button>
+
+                </form>
+
+            </section>
+
+
+            <footer>
+                © 2026 Simo Pizza
+            </footer>
+
+        </div>
+
+
+        <script>
+
+            /* فتح القائمة */
+            function toggleMenu() {
+                document.getElementById("nav").classList.toggle("show");
+            }
+
+            /* زر اطلب الآن */
+            function orderNow() {
+                alert("مرحباً بك! اختر البيتزا من المنيو 🍕");
+            }
+
+            /* زر طلب البيتزا */
+            function addToCart(name) {
+                alert("تم اختيار بيتزا " + name);
+            }
+
+            /* ارسال الطلب */
+            function sendOrder(event) {
+
+                event.preventDefault();
+
+                let name = document.getElementById("name").value;
+                let pizza = document.getElementById("pizza").value;
+
+                alert("شكراً " + name + " 🍕\nتم طلب " + pizza);
+
+            }
+
+        </script>
+
+    </body>
+
+</html>
